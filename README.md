@@ -54,7 +54,7 @@ Environment variables can reduce the run:
 ITERATIONS=1 WARMUPS=0 ./benchmark.sh
 ```
 
-Matrix sizes are fixed at 256, 512, 1024, 2048, and 4096 square matrices. Each CPU and GPU program reports average and median wall time. CPU GFLOPS is based on wall time. GPU GFLOPS is based on Metal command-buffer GPU kernel time.
+Matrix sizes are fixed at 256, 512, 1024, 2048, 4096, and 8192 square matrices. Each CPU and GPU program reports average and median wall time. CPU GFLOPS is based on wall time. GPU GFLOPS is based on Metal command-buffer GPU kernel time.
 
 ## Measured sample
 

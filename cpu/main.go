@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-var sizes = []int{256, 512, 1024, 2048, 4096}
+var sizes = []int{256, 512, 1024, 2048, 4096, 8192}
 
 func matrices(n int) ([]float32, []float32) {
 	a := make([]float32, n*n)

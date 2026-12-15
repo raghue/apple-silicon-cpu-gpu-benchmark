@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Silicon Benchmark Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .metric-card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .metric-unit {
+            font-size: 0.8em;
+            color: #999;
+        }
+        
+        .charts-section {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .chart-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .table-section {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .table-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .speedup-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Apple Silicon CPU vs GPU Benchmark</h1>
+            <p>Matrix Multiplication Performance Analysis - December 2024</p>
+        </div>
+        
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Peak Speedup</h3>
+                <div class="metric-value">11.0<span class="metric-unit">×</span></div>
+                <p style="color: #999; font-size: 0.9em;">@ 4096×4096</p>
+            </div>
+            <div class="metric-card">
+                <h3>Extreme Scale</h3>
+                <div class="metric-value">9.1<span class="metric-unit">×</span></div>
+                <p style="color: #999; font-size: 0.9em;">@ 8192×8192</p>
+            </div>
+            <div class="metric-card">
+                <h3>Peak GPU GFLOPS</h3>
+                <div class="metric-value">487.61</div>
+                <p style="color: #999; font-size: 0.9em;">@ 4096×4096</p>
+            </div>
+            <div class="metric-card">
+                <h3>Practical Crossover</h3>
+                <div class="metric-value">256</div>
+                <p style="color: #999; font-size: 0.9em;">matrix size</p>
+            </div>
+        </div>
+        
+        <div class="charts-section">
+            <div class="chart-container">
+                <div class="chart-title">📊 Execution Time Comparison</div>
+                <canvas id="executionTimeChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">⚡ GFLOPS Performance</div>
+                <canvas id="gflopsChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">🚀 GPU Speedup Ratio</div>
+                <canvas id="speedupChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">💾 Memory Usage</div>
+                <canvas id="memoryChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">⚙️ GPU Overhead Analysis</div>
+                <canvas id="overheadChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">📈 Efficiency Ratio</div>
+                <canvas id="efficiencyChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="table-section">
+            <h2 class="table-title">📋 Detailed Performance Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Matrix Size</th>
+                        <th>CPU Time (ms)</th>
+                        <th>GPU Time (ms)</th>
+                        <th>Speedup</th>
+                        <th>CPU GFLOPS</th>
+                        <th>GPU GFLOPS</th>
+                        <th>Memory (MiB)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>256×256</td>
+                        <td>1.53</td>
+                        <td>0.29</td>
+                        <td><span class="speedup-badge">5.3×</span></td>
+                        <td>21.90</td>
+                        <td>117.27</td>
+                        <td>0.8</td>
+                    </tr>
+                    <tr>
+                        <td>512×512</td>
+                        <td>9.34</td>
+                        <td>1.84</td>
+                        <td><span class="speedup-badge">5.1×</span></td>
+                        <td>28.74</td>
+                        <td>146.31</td>
+                        <td>3.0</td>
+                    </tr>
+                    <tr>
+                        <td>1024×1024</td>
+                        <td>60.10</td>
+                        <td>14.98</td>
+                        <td><span class="speedup-badge">4.0×</span></td>
+                        <td>35.73</td>
+                        <td>143.34</td>
+                        <td>12.0</td>
+                    </tr>
+                    <tr>
+                        <td>2048×2048</td>
+                        <td>413.30</td>
+                        <td>48.70</td>
+                        <td><span class="speedup-badge">8.5×</span></td>
+                        <td>41.57</td>
+                        <td>352.76</td>
+                        <td>48.0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4096×4096</strong></td>
+                        <td><strong>3298.33</strong></td>
+                        <td><strong>281.86</strong></td>
+                        <td><span class="speedup-badge" style="background: #ff6b6b;">11.7×</span></td>
+                        <td><strong>41.67</strong></td>
+                        <td><strong>487.61</strong></td>
+                        <td><strong>192.0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>8192×8192</td>
+                        <td>29562.92</td>
+                        <td>3042.45</td>
+                        <td><span class="speedup-badge">9.7×</span></td>
+                        <td>37.19</td>
+                        <td>361.39</td>
+                        <td>768.0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Hardware:</strong> 12-logical-core Apple Silicon with Metal GPU support | <strong>Test Methodology:</strong> Single warm-up-free iteration, deterministic inputs</p>
+        </div>
+    </div>
+    
+    <script>
+        const matrixSizes = ['256×256', '512×512', '1024×1024', '2048×2048', '4096×4096', '8192×8192'];
+        const cpuTimes = [1.53, 9.34, 60.10, 413.30, 3298.33, 29562.92];
+        const gpuTimes = [0.29, 1.84, 14.98, 48.70, 281.86, 3042.45];
+        const cpuGflops = [21.90, 28.74, 35.73, 41.57, 41.67, 37.19];
+        const gpuGflops = [117.27, 146.31, 143.34, 352.76, 487.61, 361.39];
+        const speedup = [5.3, 5.1, 4.0, 8.5, 11.7, 9.7];
+        const memory = [0.8, 3.0, 12.0, 48.0, 192.0, 768.0];
+        const gpuOverhead = [1.21, 0.98, 1.69, 5.46, 17.76, 189.48];
+        const gpuKernel = [0.29, 1.84, 14.98, 48.70, 281.86, 3042.45];
+        
+        // Chart colors
+        const cpuColor = '#FF6B6B';
+        const gpuColor = '#4ECDC4';
+        const accentColor = '#667eea';
+        
+        // Execution Time Chart
+        new Chart(document.getElementById('executionTimeChart'), {
+            type: 'bar',
+            data: {
+                labels: matrixSizes,
+                datasets: [
+                    {
+                        label: 'CPU Parallel',
+                        data: cpuTimes,
+                        backgroundColor: cpuColor,
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'GPU Kernel',
+                        data: gpuTimes,
+                        backgroundColor: gpuColor,
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: {
+                            display: true,
+                            text: 'Time (ms)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // GFLOPS Chart
+        new Chart(document.getElementById('gflopsChart'), {
+            type: 'bar',
+            data: {
+                labels: matrixSizes,
+                datasets: [
+                    {
+                        label: 'CPU GFLOPS',
+                        data: cpuGflops,
+                        backgroundColor: cpuColor,
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'GPU GFLOPS',
+                        data: gpuGflops,
+                        backgroundColor: gpuColor,
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'GFLOPS'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Speedup Chart
+        new Chart(document.getElementById('speedupChart'), {
+            type: 'line',
+            data: {
+                labels: matrixSizes,
+                datasets: [{
+                    label: 'GPU Speedup vs CPU',
+                    data: speedup,
+                    borderColor: '#ff6b6b',
+                    backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#ff6b6b',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Speedup Ratio (×)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Memory Chart
+        new Chart(document.getElementById('memoryChart'), {
+            type: 'bar',
+            data: {
+                labels: matrixSizes,
+                datasets: [{
+                    label: 'Memory (MiB)',
+                    data: memory,
+                    backgroundColor: '#A29BFE',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'x',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: {
+                            display: true,
+                            text: 'Memory (MiB)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // GPU Overhead Chart
+        new Chart(document.getElementById('overheadChart'), {
+            type: 'bar',
+            data: {
+                labels: matrixSizes,
+                datasets: [
+                    {
+                        label: 'Kernel Time',
+                        data: gpuKernel,
+                        backgroundColor: '#00B894',
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Overhead',
+                        data: gpuOverhead,
+                        backgroundColor: '#FDCB6E',
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true }
+                },
+                scales: {
+                    y: {
+                        type: 'logarithmic',
+                        title: {
+                            display: true,
+                            text: 'Time (ms)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Efficiency Ratio Chart
+        const efficiencyRatio = cpuGflops.map((cpu, i) => gpuGflops[i] / cpu);
+        new Chart(document.getElementById('efficiencyChart'), {
+            type: 'line',
+            data: {
+                labels: matrixSizes,
+                datasets: [{
+                    label: 'GPU/CPU GFLOPS Ratio',
+                    data: efficiencyRatio,
+                    borderColor: '#0984E3',
+                    backgroundColor: 'rgba(9, 132, 227, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#0984E3',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Efficiency Ratio (×)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
