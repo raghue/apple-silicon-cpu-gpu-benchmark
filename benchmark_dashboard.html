@@ -183,7 +183,7 @@
     <div class="container">
         <div class="header">
             <h1>🚀 Apple Silicon CPU vs GPU Benchmark</h1>
-            <p>Matrix Multiplication Performance Analysis - December 2024</p>
+            <p>Matrix Multiplication Performance Analysis - <span id="benchmark-date"></span></p>
         </div>
         
         <div class="metrics">
@@ -320,6 +320,11 @@
     </div>
     
     <script>
+        document.getElementById('benchmark-date').textContent = new Date().toLocaleDateString(
+            'en-US',
+            { month: 'long', year: 'numeric' }
+        );
+
         const matrixSizes = ['256×256', '512×512', '1024×1024', '2048×2048', '4096×4096', '8192×8192'];
         const cpuTimes = [1.53, 9.34, 60.10, 413.30, 3298.33, 29562.92];
         const gpuTimes = [0.29, 1.84, 14.98, 48.70, 281.86, 3042.45];
